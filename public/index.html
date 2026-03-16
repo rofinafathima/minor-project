@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Todo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="plain.css?v=1773595600">
+</head>
+<body>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Task Management</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showLogin(event)">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showSignup(event)">Signup</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showTaskManagement(event)">Task Management</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="authContainer" class="auth-wrapper">
+        <div id="loginForm" class="auth-card card">
+            <h1>Login</h1>
+            <p>Enter your details to access your tasks.</p>
+            <div class="input-group">
+                <input type="text" id="loginUser" placeholder="Username">
+            </div>
+            <div class="input-group">
+                <input type="password" id="loginPass" placeholder="Password">
+            </div>
+            <button type="button" onclick="login()" class="btn-primary">Login</button>
+            <p class="auth-switch">Don't have an account? <a href="#" onclick="showSignup(event)">Sign up</a></p>
+        </div>
+
+        <div id="signupForm" class="auth-card card" style="display: none;">
+            <h1>Sign Up</h1>
+            <p>Create an account to get started.</p>
+            <div class="input-group">
+                <input type="text" id="signupUser" placeholder="Username">
+            </div>
+            <div class="input-group">
+                <input type="password" id="signupPass" placeholder="Password">
+            </div>
+            <button type="button" onclick="signup()" class="btn-primary">Sign Up</button>
+            <p class="auth-switch">Already have an account? <a href="#" onclick="showLogin(event)">Login</a></p>
+        </div>
+    </div>
+
+    <main id="appContainer" class="container" style="display: none;">
+        <header class="app-header">
+            <div class="header-top">
+                <h1>Tasks</h1>
+                <p class="subtitle">Welcome back, <span id="displayUsername" style="color: var(--primary); font-weight: 700;">User</span></p>
+            </div>
+            <button onclick="logout()" class="btn-logout" title="Logout">
+                <i class="ph ph-sign-out"></i>
+            </button>
+        </header>
+
+        <div class="main-content">
+            <div class="task-section-main">
+                <div class="task-input-wrapper card">
+                    <input type="date" id="taskDate" class="task-date">
+                    <input type="text" id="taskInput" placeholder="Write a new task..." autocomplete="off">
+                    <button onclick="addTask()" class="btn-add">
+                        <i class="ph ph-plus"></i>
+                    </button>
+                </div>
+
+                <section class="task-section card">
+                    <h2 class="section-title">Active Tasks</h2>
+                    <ul id="activeTaskList" class="task-list"></ul>
+                </section>
+
+                <section class="task-section card">
+                    <h2 class="section-title">Completed Tasks</h2>
+                    <ul id="completedTaskList" class="task-list completed-list"></ul>
+                </section>
+            </div>
+
+            <aside class="daily-report card">
+                <h3 class="report-title">Daily Report</h3>
+                <div id="dailyReportContent" class="report-content">
+                    <p class="no-data">Select a date to view report</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="script.js?v=1773595600"></script>
+</body>
+</html>
